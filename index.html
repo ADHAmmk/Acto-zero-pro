@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acto zero pro</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #05020a 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        body.neon-mode {
+            background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+        }
+
+        body.day-mode {
+            background: radial-gradient(circle at top, #f8fafc 0%, #e2e8f0 100%);
+            color: #0f172a;
+        }
+
+        .card-3d {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 
+                        inset 0 1px 2px rgba(255, 255, 255, 0.1),
+                        0 0 25px rgba(168, 85, 247, 0.25);
+            transform-style: preserve-3d;
+            transition: all 0.4s ease;
+        }
+
+        body.neon-mode .card-3d {
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 
+                        inset 0 1px 2px rgba(255, 255, 255, 0.1),
+                        0 0 25px rgba(56, 189, 248, 0.3);
+        }
+
+        body.day-mode .card-3d {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(124, 58, 237, 0.28);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            color: #0f172a;
+        }
+
+        body.day-mode .text-white { color: #0f172a !important; }
+        body.day-mode .text-slate-200,
+        body.day-mode .text-slate-300 { color: #1e293b !important; }
+        body.day-mode .text-slate-400 { color: #475569 !important; }
+        body.day-mode .bg-black\/40,
+        body.day-mode .bg-black\/50,
+        body.day-mode .bg-black\/60,
+        body.day-mode .bg-black\/80 { background-color: rgba(241, 245, 249, 0.85) !important; }
+        body.day-mode input,
+        body.day-mode select {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        .text-glow-purple {
+            text-shadow: 0 0 15px rgba(168, 85, 247, 0.8), 0 0 30px rgba(168, 85, 247, 0.4);
+        }
+
+        body.day-mode .text-glow-purple {
+            text-shadow: none;
+        }
+
+        /* احتفالية التلاتة في قسم التحليل */
+        @keyframes trioPulse {
+            0%, 100% { box-shadow: 0 0 14px rgba(250, 204, 21, 0.45), inset 0 0 8px rgba(250, 204, 21, 0.2); transform: translateY(0); }
+            50% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.75), inset 0 0 14px rgba(250, 204, 21, 0.35); transform: translateY(-3px); }
+        }
+        .trio-celebrate .analytics-card {
+            border-color: #facc15 !important;
+            animation: trioPulse 1.1s ease-in-out 3;
+        }
+
+        /* أجواء الفوز والخسارة على كروت الفرق */
+        .team-winner {
+            border-color: #facc15 !important;
+            box-shadow: 0 0 35px rgba(250, 204, 21, 0.45) !important;
+        }
+        .team-loser {
+            filter: grayscale(0.65) brightness(0.72);
+            border-color: #475569 !important;
+            opacity: 0.85;
+        }
+
+        /* Confetti بسيطة لاحتفالية نهاية الماتش */
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -12px;
+            width: 10px;
+            height: 18px;
+            z-index: 75;
+            pointer-events: none;
+            animation: confettiFall 3.2s linear forwards;
+        }
+
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg) drop-shadow(0 0 12px #a855f7); transform: scale(1) rotate(0deg); }
+            50% { filter: hue-rotate(180deg) drop-shadow(0 0 22px #38bdf8); transform: scale(1.06) rotate(180deg); }
+            100% { filter: hue-rotate(360deg) drop-shadow(0 0 12px #a855f7); transform: scale(1) rotate(360deg); }
+        }
+
+        .neon-basketball {
+            animation: colorShift 6s infinite linear;
+        }
+
+        .analog-clock-3d {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #1e1b4b, #090514);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5), inset 0 0 10px rgba(147, 51, 234, 0.5);
+            position: relative;
+            border: 3px solid #a855f7;
+        }
+        .clock-number {
+            position: absolute;
+            font-size: 10px;
+            font-weight: 900;
+            color: #d8b4fe;
+        }
+        .n-12 { top: 4px; left: 50%; transform: translateX(-50%); }
+        .n-3  { top: 50%; right: 6px; transform: translateY(-50%); }
+        .n-6  { bottom: 4px; left: 50%; transform: translateX(-50%); }
+        .n-9  { top: 50%; left: 8px; transform: translateY(-50%); }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            border-radius: 4px;
+        }
+        .hour-hand { width: 4px; height: 24px; background: #e2e8f0; margin-left: -2px; }
+        .minute-hand { width: 3px; height: 32px; background: #c084fc; margin-left: -1.5px; }
+        .second-hand { width: 1.5px; height: 38px; background: #94a3b8; margin-left: -0.75px; }
+        .clock-center {
+            width: 6px; height: 6px; background: #94a3b8; border-radius: 50%;
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 10; box-shadow: 0 0 8px #cbd5e1;
+        }
+
+        .digital-font { font-family: 'Courier New', Courier, monospace; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #090514; }
+        ::-webkit-scrollbar-thumb { background: #9333ea; border-radius: 10px; }
+
+        button.listening {
+            background-color: #2ed573 !important;
+            animation: micPulse 1.5s infinite;
+        }
+        @keyframes micPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(46, 213, 115, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6">
+
+    <!-- Toast Notification -->
+    <div id="toast-bar" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] hidden bg-emerald-950/95 border border-emerald-400 text-emerald-200 px-5 py-2.5 rounded-2xl text-xs font-black shadow-2xl">
+        ...
+    </div>
+
+    <!-- Quarter Celebration Banner -->
+    <div id="quarter-banner" class="fixed top-16 left-1/2 -translate-x-1/2 z-[65] hidden bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 px-6 py-3 rounded-2xl text-sm font-black shadow-2xl border-2 border-white">
+        ...
+    </div>
+
+    <!-- Final Match Celebration / Sad Modal -->
+    <div id="final-modal" class="fixed inset-0 z-[70] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div id="final-modal-card" class="card-3d rounded-3xl p-7 max-w-md w-full text-center border-2 border-amber-400">
+            <div id="final-emoji" class="text-6xl mb-3">🏆</div>
+            <h3 id="final-title" class="text-2xl font-black text-amber-300 mb-2">نهاية المباراة</h3>
+            <p id="final-winner-text" class="text-base font-black text-white mb-2">...</p>
+            <p id="final-loser-text" class="text-xs font-bold text-slate-400 mb-6">...</p>
+            <div class="flex gap-2">
+                <button onclick="triggerTrioCelebration()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-2.5 rounded-xl text-xs">✨ احتفال التلاتة</button>
+                <button onclick="closeFinalModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 rounded-xl text-xs">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Substitution Modal -->
+    <div id="sub-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="card-3d rounded-3xl p-6 max-w-md w-full border-2 border-emerald-500">
+            <h3 class="text-base font-black text-emerald-300 mb-1">🔁 تبديل لاعب</h3>
+            <p id="sub-modal-desc" class="text-xs text-slate-300 mb-4">اختر اللاعب الخارج من الملعب:</p>
+            <div id="sub-modal-list" class="space-y-2 max-h-60 overflow-y-auto mb-4"></div>
+            <button onclick="closeSubModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 rounded-xl text-xs">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- Start Overlay Modal -->
+    <div id="start-overlay" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-center p-4 text-center">
+        <div class="card-3d p-8 rounded-3xl max-w-lg w-full border-2 border-purple-500 shadow-2xl">
+            <div class="w-24 h-24 mx-auto mb-4 rounded-full flex items-center justify-center border-2 border-purple-500 shadow-xl bg-gradient-to-br from-purple-900 to-black neon-basketball">
+                <span class="text-5xl">🏀</span>
+            </div>
+            <h1 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-slate-300 to-indigo-300 mb-2">إكتو زيرو (إشراف د. حسن سالم)</h1>
+            <p class="text-sm text-slate-300 mb-6 font-bold">لوحة تحكم كرة السلة الأسطورية مع نظام التبديلات وتحليل الـ Game Score</p>
+            <button onclick="startApp()" class="w-full bg-gradient-to-r from-purple-600 via-indigo-600 to-slate-600 text-white font-black py-4 rounded-2xl text-lg shadow-xl hover:scale-105 transition duration-300">
+                🚀 ابدأ المباراة الأسطورية الآن
+            </button>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="card-3d rounded-3xl p-4 max-w-6xl mx-auto w-full mb-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="relative w-16 h-16 rounded-2xl overflow-hidden border-2 border-purple-500 shadow-lg flex items-center justify-center bg-gradient-to-br from-purple-950 to-black neon-basketball">
+                <span class="text-3xl">🏀</span>
+                <span class="absolute bottom-0 inset-x-0 bg-purple-600 text-white text-[9px] font-black text-center py-0.5">برق 🏀</span>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-slate-300">إكتو زيرو <span class="text-xs bg-purple-950 text-purple-300 border border-purple-600 px-2.5 py-0.5 rounded-full font-bold">NBA Legend</span></h1>
+                <p class="text-xs text-slate-400 font-bold">نظام التبديلات وقوانين الملعب (5 لاعبين)</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 bg-purple-950/40 border border-purple-600/50 p-1.5 rounded-2xl shadow-inner">
+            <button id="day-night-btn" onclick="toggleDayNightMode()" class="bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400/50 font-black px-3 py-1.5 rounded-xl text-xs shadow transition">
+                ☀️ صباحي
+            </button>
+            <button onclick="toggleThemeStyle()" class="bg-gradient-to-r from-indigo-600 to-cyan-600 hover:opacity-90 text-white font-black px-3.5 py-1.5 rounded-xl text-xs shadow transition">
+                🎨 تغير الستايل
+            </button>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <div class="text-center hidden md:block">
+                <div id="gregorian-date" class="text-xs font-black text-purple-200">--/--/----</div>
+                <div id="hijri-date" class="text-xs font-bold text-slate-300 mt-0.5">-- -- ---- هـ</div>
+            </div>
+            <div class="analog-clock-3d flex items-center justify-center">
+                <span class="clock-number n-12">12</span>
+                <span class="clock-number n-3">3</span>
+                <span class="clock-number n-6">6</span>
+                <span class="clock-number n-9">9</span>
+                <div id="hour" class="hand hour-hand"></div>
+                <div id="minute" class="hand minute-hand"></div>
+                <div id="second" class="hand second-hand"></div>
+                <div class="clock-center"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Voice Command Controller -->
+    <section class="max-w-6xl mx-auto w-full card-3d rounded-3xl p-4 mb-6 border-2 border-emerald-500/80 bg-black/60 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500 flex items-center justify-center text-emerald-400 text-2xl animate-pulse">
+                🎙️
+            </div>
+            <div>
+                <span class="text-xs text-emerald-400 font-bold block">التحكم الصوتي الذكي المتفاعل (استماع مستمر + أي اسم تكتبه + أوت)</span>
+                <p class="text-[11px] text-slate-300">جرب تقول: <strong class="text-emerald-300">"نقطتين لمحمد"</strong>، <strong class="text-emerald-300">"أوت"</strong>، <strong class="text-emerald-300">"تبديل علي"</strong>، <strong class="text-emerald-300">"للدكة حسن"</strong>، أو <strong class="text-emerald-300">"تراجع"</strong></p>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center sm:items-end">
+            <button id="micBtn" onclick="toggleListening()" class="bg-red-600 hover:bg-red-500 text-white font-black px-6 py-3 rounded-2xl text-xs shadow-lg transition active:scale-95 flex items-center gap-2">
+                <i class="fa-solid fa-microphone"></i> <span>اضغط لتتحدث بالصوت</span>
+            </button>
+            <div class="flex items-center gap-2 mt-1.5">
+                <span id="voice-status" class="text-[11px] text-slate-400 font-bold">الوضع: متوقف</span>
+                <span class="text-slate-600">|</span>
+                <span id="voice-output" class="text-[11px] text-emerald-400 font-bold">...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Match Timer Bar -->
+    <section class="max-w-6xl mx-auto w-full card-3d rounded-3xl p-4 mb-6 border-2 border-purple-500 bg-black/60 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500 flex items-center justify-center text-purple-400 text-2xl animate-pulse">
+                ⏱️
+            </div>
+            <div>
+                <span class="text-xs text-purple-400 font-bold block">مدة الكورتر (تلقائي للكوارتر التالي)</span>
+                <div class="flex items-center gap-2 mt-0.5">
+                    <input id="custom-minutes-input" type="number" min="1" max="60" value="10" class="w-14 text-center text-xs bg-slate-900 border border-purple-500 rounded-lg p-1.5 font-bold text-white outline-none">
+                    <button onclick="setCustomTimerDuration()" class="bg-purple-700 hover:bg-purple-600 text-white font-black text-xs px-3 py-1.5 rounded-lg shadow transition">تطبيق</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-black/80 p-2 rounded-2xl border border-purple-500/40 flex-wrap justify-center">
+            <button onclick="setQuarter(1)" id="q1-btn" class="px-3 py-1.5 rounded-xl text-xs font-black bg-purple-600 text-white shadow">Q1</button>
+            <button onclick="setQuarter(2)" id="q2-btn" class="px-3 py-1.5 rounded-xl text-xs font-black bg-slate-800 text-slate-300 hover:bg-slate-700">Q2</button>
+            <button onclick="setQuarter(3)" id="q3-btn" class="px-3 py-1.5 rounded-xl text-xs font-black bg-slate-800 text-slate-300 hover:bg-slate-700">Q3</button>
+            <button onclick="setQuarter(4)" id="q4-btn" class="px-3 py-1.5 rounded-xl text-xs font-black bg-slate-800 text-slate-300 hover:bg-slate-700">Q4</button>
+            <button onclick="startOvertime()" id="ot-btn" class="px-3 py-1.5 rounded-xl text-xs font-black bg-amber-900/70 text-amber-200 hover:bg-amber-800">OT</button>
+        </div>
+
+        <div class="text-center bg-black/80 px-6 py-2 rounded-2xl border-2 border-purple-500 shadow-inner">
+            <div id="match-timer" class="text-5xl font-black text-purple-400 digital-font text-glow-purple tracking-wider">10:00</div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap justify-center">
+            <button onclick="toggleTimer()" id="timer-btn" class="bg-purple-600 hover:bg-purple-500 text-white font-black px-5 py-3 rounded-2xl text-xs shadow-lg active:scale-95 transition">
+                ► تشغيل الوقت
+            </button>
+            <button onclick="ballOutStop()" class="bg-rose-700 hover:bg-rose-600 text-white font-black px-4 py-3 rounded-2xl text-xs shadow-lg active:scale-95 transition">
+                📤 أوت (وقف الوقت)
+            </button>
+            <button onclick="resetTimer()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-3 py-3 rounded-2xl text-xs border border-slate-700">
+                🔄 تصفير العداد
+            </button>
+            <button onclick="undoLastAction()" id="undo-btn" title="اختصار: Z أو Ctrl+Z" class="bg-amber-700 hover:bg-amber-600 text-white font-black px-3 py-3 rounded-2xl text-xs shadow">
+                ↩️ تراجع
+            </button>
+        </div>
+    </section>
+
+    <!-- Player Entry Form -->
+    <section class="max-w-6xl mx-auto w-full card-3d rounded-3xl p-4 mb-6 border-2 border-purple-500/60">
+        <h2 class="text-sm font-black text-purple-300 mb-3 flex items-center gap-2">
+            <span>📝 لوحة إضافة وتسكين اللاعبين (الملعب والدكة):</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-6 gap-3">
+            <input id="new-player-name" type="text" placeholder="اسم اللاعب" class="sm:col-span-2 bg-slate-900 border border-purple-500/50 rounded-xl p-2.5 text-xs text-white font-bold outline-none">
+            <input id="new-player-num" type="number" placeholder="رقم القميص (#)" class="bg-slate-900 border border-purple-500/50 rounded-xl p-2.5 text-xs text-white font-bold outline-none">
+            <select id="new-player-team" class="bg-slate-900 border border-purple-500/50 rounded-xl p-2.5 text-xs text-white font-bold outline-none">
+                <option value="A">فريق A (حسن)</option>
+                <option value="B">فريق B (الخصم)</option>
+            </select>
+            <select id="new-player-status" class="bg-slate-900 border border-purple-500/50 rounded-xl p-2.5 text-xs text-white font-bold outline-none">
+                <option value="court">إلى الملعب الأساسي</option>
+                <option value="bench">إلى دكة البدلاء</option>
+            </select>
+            <button onclick="addPlayerPro()" class="bg-gradient-to-r from-purple-600 to-slate-600 hover:from-purple-500 hover:to-slate-500 text-white font-black text-xs p-2.5 rounded-xl shadow-lg active:scale-95 transition">
+                ➕ تسجيل
+            </button>
+        </div>
+    </section>
+
+    <!-- MVP & Analytics Summary -->
+    <section id="analytics-section" class="max-w-6xl mx-auto w-full card-3d rounded-3xl p-4 shadow-2xl mb-6">
+        <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+            <h2 class="text-purple-300 font-black text-lg flex items-center gap-2 text-glow-purple">
+                👑 تحليل الـ NBA المتقدم ونقاط الـ Game Score
+            </h2>
+            <button onclick="triggerTrioCelebration()" class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400 text-amber-300 font-black text-xs px-3 py-1 rounded-xl transition">
+                ✨ احتفال التلاتة
+            </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="analytics-card bg-black/40 border border-purple-500/40 p-3 rounded-2xl text-center transition">
+                <span class="text-xs text-purple-300 font-bold block">🏆 أفضل لاعب في المباراة (MVP)</span>
+                <div id="mvp-player" class="text-xl font-black text-white mt-1 text-glow-purple">--</div>
+                <span id="mvp-stats" class="text-xs text-slate-400 font-bold block">Game Score: 0.0</span>
+            </div>
+            <div class="analytics-card bg-black/40 border border-slate-500/40 p-3 rounded-2xl text-center transition">
+                <span class="text-xs text-slate-300 font-bold block">⚡ الأعلى تأثيراً (Highest Impact %)</span>
+                <div id="eff-player" class="text-xl font-black text-slate-200 mt-1">--</div>
+                <span id="eff-score" class="text-xs text-slate-400 font-bold block">GS Rating: 0.0</span>
+            </div>
+            <div class="analytics-card bg-black/40 border border-blue-500/40 p-3 rounded-2xl text-center transition">
+                <span class="text-xs text-blue-300 font-bold block">🎯 الأكثر صناعة (Top Playmaker)</span>
+                <div id="assist-player" class="text-xl font-black text-blue-300 mt-1">--</div>
+                <span id="assist-count" class="text-xs text-slate-400 font-bold block">0 أسيست</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Scoreboard Grid -->
+    <main class="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+        <!-- TEAM A SECTION -->
+        <section id="teamA-card" class="card-3d rounded-3xl p-5 flex flex-col justify-between border-purple-500/50">
+            <div>
+                <input id="teamA-name" type="text" value="فريق الملعب (A)" oninput="saveLiveState()" class="text-center font-black text-2xl text-purple-300 w-full bg-black/40 border border-purple-500/40 rounded-2xl p-2 outline-none mb-3 text-glow-purple">
+
+                <div class="text-center bg-purple-950/20 rounded-3xl p-3 border border-purple-600/30 mb-3 shadow-inner">
+                    <span class="text-xs text-slate-400 font-bold">النتيجة الإجمالية</span>
+                    <div id="scoreA" class="text-6xl font-black text-purple-300 digital-font my-1 text-glow-purple">0</div>
+                    <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-slate-300">
+                        <span>أخطاء الكورتر: <span id="teamFoulA" class="text-slate-300 font-black text-base">0</span></span>
+                        <span id="bonusA" class="hidden px-2 py-0.5 rounded-full bg-red-900 text-red-200 text-[10px] font-black">BONUS</span>
+                        <button onclick="useTimeout('A')" class="bg-indigo-900/70 hover:bg-indigo-800 text-indigo-200 px-2.5 py-0.5 rounded-full text-[10px] font-black">
+                            ⏸️ Timeout: <span id="toA">3</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- On Court 5 Players -->
+                <div class="mb-4">
+                    <div class="flex justify-between items-center mb-1.5">
+                        <span class="text-xs font-bold text-purple-300">🏀 اللاعبون الـ 5 داخل الملعب:</span>
+                        <span id="countCourtA" class="text-[10px] bg-purple-900 text-purple-200 px-2 py-0.5 rounded-full font-bold">0 / 5</span>
+                    </div>
+                    <div class="min-h-32 border border-purple-500/60 rounded-xl p-2 bg-black/40 space-y-2" id="courtListA"></div>
+                </div>
+
+                <!-- Bench Subs List -->
+                <div>
+                    <span class="text-xs font-bold text-slate-400 mb-1.5 block">🔁 دكة البدلاء (اضغط تبديل لدخول الملعب):</span>
+                    <div class="max-h-40 overflow-y-auto border border-slate-800 rounded-xl p-2 bg-black/20 space-y-2" id="benchListA"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEAM B SECTION -->
+        <section id="teamB-card" class="card-3d rounded-3xl p-5 flex flex-col justify-between border-slate-700">
+            <div>
+                <input id="teamB-name" type="text" value="فريق الخصم (B)" oninput="saveLiveState()" class="text-center font-black text-2xl text-slate-200 w-full bg-black/40 border border-slate-700 rounded-2xl p-2 outline-none mb-3">
+
+                <div class="text-center bg-slate-900/50 rounded-3xl p-3 border border-slate-700 mb-3 shadow-inner">
+                    <span class="text-xs text-slate-400 font-bold">النتيجة الإجمالية</span>
+                    <div id="scoreB" class="text-6xl font-black text-slate-100 digital-font my-1">0</div>
+                    <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-slate-300">
+                        <span>أخطاء الكورتر: <span id="teamFoulB" class="text-slate-300 font-black text-base">0</span></span>
+                        <span id="bonusB" class="hidden px-2 py-0.5 rounded-full bg-red-900 text-red-200 text-[10px] font-black">BONUS</span>
+                        <button onclick="useTimeout('B')" class="bg-indigo-900/70 hover:bg-indigo-800 text-indigo-200 px-2.5 py-0.5 rounded-full text-[10px] font-black">
+                            ⏸️ Timeout: <span id="toB">3</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- On Court 5 Players -->
+                <div class="mb-4">
+                    <div class="flex justify-between items-center mb-1.5">
+                        <span class="text-xs font-bold text-slate-300">🏀 اللاعبون الـ 5 داخل الملعب:</span>
+                        <span id="countCourtB" class="text-[10px] bg-slate-800 text-slate-200 px-2 py-0.5 rounded-full font-bold">0 / 5</span>
+                    </div>
+                    <div class="min-h-32 border border-slate-700/60 rounded-xl p-2 bg-black/40 space-y-2" id="courtListB"></div>
+                </div>
+
+                <!-- Bench Subs List -->
+                <div>
+                    <span class="text-xs font-bold text-slate-400 mb-1.5 block">🔁 دكة البدلاء (اضغط تبديل لدخول الملعب):</span>
+                    <div class="max-h-40 overflow-y-auto border border-slate-800 rounded-xl p-2 bg-black/20 space-y-2" id="benchListB"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secondary Controls & Action Buttons -->
+        <section class="md:col-span-2 card-3d rounded-3xl p-5 border-2 border-purple-500/60">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-center">
+                
+                <!-- Shot Clock & Possession -->
+                <div class="text-center bg-black/50 p-4 rounded-2xl border border-purple-900/60">
+                    <div class="flex items-center justify-center gap-2 mb-2">
+                        <span class="text-xs text-purple-300 font-bold">🏀 عداد الهجمة (24 ثانية)</span>
+                        <button onclick="togglePossession()" id="poss-btn" class="text-[10px] bg-purple-900/80 hover:bg-purple-800 text-purple-200 px-2.5 py-0.5 rounded-full font-black">
+                            الحيازة: A
+                        </button>
+                    </div>
+                    <div id="shot-clock" class="text-5xl font-black text-purple-300 digital-font mb-3 text-glow-purple">24</div>
+                    <div class="flex justify-center gap-2">
+                        <button onclick="toggleShotClock()" id="shot-btn" class="bg-purple-600 hover:bg-purple-500 text-white font-black px-4 py-2 rounded-xl text-xs shadow-lg active:scale-95 transition">► الهجمة</button>
+                        <button onclick="resetShotClock(24)" title="اختصار: R" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-2.5 py-2 rounded-xl text-xs border border-slate-700">24ث</button>
+                        <button onclick="resetShotClock(14)" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-2.5 py-2 rounded-xl text-xs border border-slate-700">14ث</button>
+                    </div>
+                </div>
+
+                <!-- Emergency Stop & Final Celebration Test -->
+                <div class="text-center bg-purple-950/40 p-4 rounded-2xl border border-purple-600/60 flex flex-col justify-center items-center gap-2">
+                    <span class="text-xs text-purple-300 font-bold">🚨 طوارئ / أجواء الختام</span>
+                    <button onclick="emergencyStop()" id="emergency-btn" class="w-full bg-gradient-to-r from-purple-700 to-slate-700 hover:from-purple-600 hover:to-slate-600 text-white font-black py-2.5 px-4 rounded-xl text-xs shadow-lg active:scale-95 transition">
+                        ⛔ إيقاف فوري للطوارئ
+                    </button>
+                    <button onclick="openFinalMatchCelebration()" class="w-full bg-amber-600 hover:bg-amber-500 text-slate-950 font-black py-2 px-4 rounded-xl text-xs shadow transition">
+                        🏆 عرض احتفال/حزن الختام
+                    </button>
+                </div>
+
+                <!-- Save, Export & Reset Buttons -->
+                <div class="text-center bg-purple-950/60 p-4 rounded-2xl border border-purple-500 flex flex-col justify-center gap-2">
+                    <span class="text-xs text-purple-300 font-bold">💾 أدوار الحفظ والتصدير والتصفير:</span>
+                    <div class="flex gap-2">
+                        <button onclick="saveMatchResult()" class="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black py-2 px-2 rounded-xl text-xs shadow-lg active:scale-95 transition">
+                            💾 حفظ
+                        </button>
+                        <button onclick="copyMatchSummary()" class="flex-1 bg-indigo-700 hover:bg-indigo-600 text-white font-black py-2 px-2 rounded-xl text-xs shadow-lg active:scale-95 transition">
+                            📋 نسخ
+                        </button>
+                        <button onclick="exportBoxScoreCSV()" class="flex-1 bg-sky-700 hover:bg-sky-600 text-white font-black py-2 px-2 rounded-xl text-xs shadow-lg active:scale-95 transition">
+                            📊 CSV
+                        </button>
+                        <button onclick="resetAll()" class="flex-1 bg-gradient-to-r from-red-800 to-purple-900 hover:from-red-700 hover:to-purple-800 text-white font-black py-2 px-2 rounded-xl text-xs shadow-lg active:scale-95 transition">
+                            🔄 تصفير
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Play-by-Play Log -->
+    <section class="max-w-6xl mx-auto w-full card-3d rounded-3xl p-4 mb-6 border border-amber-500/50">
+        <h2 class="text-xs font-black text-amber-300 mb-2">📋 سجل أحداث المباراة (آخر 10 حركات | اختصارات: Space للوقت، R للهجمة، Z للتراجع):</h2>
+        <div id="play-log" class="text-[11px] text-slate-300 space-y-1 max-h-28 overflow-y-auto">
+            <span class="text-slate-500">لا توجد أحداث مسجلة بعد.</span>
+        </div>
+    </section>
+
+    <!-- Archive Section -->
+    <section class="max-w-6xl mx-auto w-full card-3d rounded-3xl p-5 mb-6 border-2 border-purple-500/80">
+        <h2 class="text-sm font-black text-purple-300 mb-3 flex items-center justify-between">
+            <span>📚 أرشيف النتائج السابقة والمباريات المحفوظة:</span>
+            <button onclick="clearArchive()" class="text-[10px] bg-red-900/50 hover:bg-red-800 text-red-200 px-2.5 py-1 rounded-lg">🗑️ مسح الأرشيف</button>
+        </h2>
+        <div id="archive-container" class="space-y-2 max-h-48 overflow-y-auto">
+            <p class="text-xs text-slate-400 text-center py-2">لا توجد مباريات محفوظة حتى الآن. اضغط على زر "حفظ" بعد انتهاء الماتش!</p>
+        </div>
+    </section>
+
+    <footer class="mt-4 text-center text-xs font-bold text-slate-400 space-y-1">
+        <div>منصة <span class="text-purple-400 font-extrabold text-glow-purple">إكتو زيرو Pro</span> | نظام التبديلات وتحليل أداء الـ NBA الرسمي</div>
+        <div class="text-purple-300 font-black">عمل الكابتن الدكتور حسن سالم</div>
+    </footer>
+
+    <!-- Complete Integrated Script -->
+    <script>
+        const LIVE_STATE_KEY = 'ecto_basketball_live_v3';
+        const THEME_MODE_KEY = 'ecto_basketball_day_mode';
+        const MAX_FOULS_PER_PLAYER = 5;
+        const BONUS_FOULS_THRESHOLD = 5;
+
+        let currentQuarter = 1;
+        let isOvertime = false;
+        let possessionTeam = 'A';
+        let teamFouls = { A: 0, B: 0 };
+        let timeoutsLeft = { A: 3, B: 3 };
+        let actionHistory = [];
+        let pendingSubBenchId = null;
+
+        let sharedAudioCtx = null;
+        function getAudioCtx() {
+            if (!sharedAudioCtx) {
+                sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (sharedAudioCtx.state === 'suspended') {
+                sharedAudioCtx.resume();
+            }
+            return sharedAudioCtx;
+        }
+
+        function playToneSequence(notes, type = 'triangle', duration = 0.16) {
+            try {
+                const ctx = getAudioCtx();
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = type;
+                    const start = ctx.currentTime + idx * (duration * 0.85);
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.18, start);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + duration);
+                });
+            } catch (e) {}
+        }
+
+        function playQuarterCelebrationSound() {
+            playToneSequence([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.18);
+        }
+
+        function playFinalWinFanfare() {
+            playToneSequence([523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5], 'sawtooth', 0.22);
+        }
+
+        function playSadDefeatTone() {
+            playToneSequence([392.0, 349.23, 311.13, 261.63], 'sine', 0.32);
+        }
+
+        function playTrioCelebrationSound() {
+            playToneSequence([587.33, 739.99, 880.0, 1174.66], 'triangle', 0.14);
+        }
+
+        function spawnConfetti() {
+            const colors = ['#facc15', '#38bdf8', '#a855f7', '#22c55e', '#f43f5e'];
+            for (let i = 0; i < 45; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.animationDelay = `${Math.random() * 0.9}s`;
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 4200);
+            }
+        }
+
+        function triggerTrioCelebration() {
+            const sec = document.getElementById('analytics-section');
+            sec.classList.remove('trio-celebrate');
+            void sec.offsetWidth;
+            sec.classList.add('trio-celebrate');
+            playTrioCelebrationSound();
+            showToast('✨ احتفالية التلاتة: MVP + Highest Impact + Top Playmaker!');
+            setTimeout(() => sec.classList.remove('trio-celebrate'), 3500);
+        }
+
+        function showQuarterCelebration(endedQuarter) {
+            const scoreA = parseInt(document.getElementById('scoreA').innerText) || 0;
+            const scoreB = parseInt(document.getElementById('scoreB').innerText) || 0;
+            const nameA = document.getElementById('teamA-name').value;
+            const nameB = document.getElementById('teamB-name').value;
+            const banner = document.getElementById('quarter-banner');
+
+            if (scoreA === scoreB) {
+                banner.textContent = `🔥 نهاية الكورتر ${endedQuarter} — تعادل (${scoreA} - ${scoreB})`;
+            } else {
+                const winner = scoreA > scoreB ? nameA : nameB;
+                banner.textContent = `🎉 احتفال نهاية الكورتر ${endedQuarter}: ${winner} متقدم (${scoreA} - ${scoreB})!`;
+            }
+            banner.classList.remove('hidden');
+            playQuarterCelebrationSound();
+            triggerTrioCelebration();
+            setTimeout(() => banner.classList.add('hidden'), 4200);
+        }
+
+        function applyTeamEndMood(scoreA, scoreB) {
+            const cardA = document.getElementById('teamA-card');
+            const cardB = document.getElementById('teamB-card');
+            cardA.classList.remove('team-winner', 'team-loser');
+            cardB.classList.remove('team-winner', 'team-loser');
+            if (scoreA > scoreB) {
+                cardA.classList.add('team-winner');
+                cardB.classList.add('team-loser');
+            } else if (scoreB > scoreA) {
+                cardB.classList.add('team-winner');
+                cardA.classList.add('team-loser');
+            }
+        }
+
+        function openFinalMatchCelebration() {
+            const scoreA = parseInt(document.getElementById('scoreA').innerText) || 0;
+            const scoreB = parseInt(document.getElementById('scoreB').innerText) || 0;
+            const nameA = document.getElementById('teamA-name').value;
+            const nameB = document.getElementById('teamB-name').value;
+
+            applyTeamEndMood(scoreA, scoreB);
+
+            const modal = document.getElementById('final-modal');
+            const card = document.getElementById('final-modal-card');
+            const emoji = document.getElementById('final-emoji');
+            const title = document.getElementById('final-title');
+            const winTxt = document.getElementById('final-winner-text');
+            const loseTxt = document.getElementById('final-loser-text');
+
+            if (scoreA === scoreB) {
+                emoji.textContent = '🤝';
+                title.textContent = 'تعادل مثير!';
+                winTxt.textContent = `${nameA} (${scoreA}) = (${scoreB}) ${nameB}`;
+                loseTxt.textContent = 'النتيجة متكافئة — يمكن بدء وقت إضافي OT.';
+                card.style.borderColor = '#38bdf8';
+            } else {
+                const winName = scoreA > scoreB ? nameA : nameB;
+                const loseName = scoreA > scoreB ? nameB : nameA;
+                const winScore = Math.max(scoreA, scoreB);
+                const loseScore = Math.min(scoreA, scoreB);
+                emoji.textContent = '🏆';
+                title.textContent = 'مبروك للبطل!';
+                winTxt.textContent = `🎉 الفائز: ${winName} (${winScore})`;
+                loseTxt.textContent = `😔 هاردلك للخسران: ${loseName} (${loseScore})`;
+                card.style.borderColor = '#facc15';
+                spawnConfetti();
+                playFinalWinFanfare();
+                setTimeout(playSadDefeatTone, 1100);
+                triggerTrioCelebration();
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeFinalModal() {
+            document.getElementById('final-modal').classList.add('hidden');
+        }
+
+        function showToast(msg) {
+            const bar = document.getElementById('toast-bar');
+            bar.textContent = msg;
+            bar.classList.remove('hidden');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => bar.classList.add('hidden'), 2200);
+        }
+
+        function startApp() {
+            getAudioCtx();
+            document.getElementById('start-overlay').style.display = 'none';
+            loadArchive();
+            initSpeech();
+        }
+
+        function initSpeech() {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance("Welcome to Ecto Zero Pro, interactive voice active.");
+                utterance.lang = 'en-US';
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function triggerAction(textToSpeak, skipVoice = false) {
+            playBlobSound();
+            if (!skipVoice) {
+                speakText(textToSpeak, 'en-US');
+            }
+        }
+
+        function playBlobSound() {
+            try {
+                const audioCtx = getAudioCtx();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(400, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.15);
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.15);
+            } catch (e) {}
+        }
+
+        let resumeMicAfterSpeak = false;
+        function speakText(text, lang = 'ar-EG') {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 1.0; 
+                utterance.pitch = 1.05; 
+                utterance.lang = lang;
+                utterance.onstart = () => {
+                    if (isListening && recognition) {
+                        resumeMicAfterSpeak = true;
+                        recognition.stop();
+                    }
+                };
+                utterance.onend = () => {
+                    if (resumeMicAfterSpeak && recognition) {
+                        resumeMicAfterSpeak = false;
+                        setTimeout(() => {
+                            try { recognition.start(); } catch (e) {}
+                        }, 200);
+                    }
+                };
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function updateDayNightButton() {
+            const btn = document.getElementById('day-night-btn');
+            const isDay = document.body.classList.contains('day-mode');
+            btn.textContent = isDay ? '🌙 ليلي' : '☀️ صباحي';
+        }
+
+        function toggleDayNightMode() {
+            document.body.classList.toggle('day-mode');
+            localStorage.setItem(THEME_MODE_KEY, document.body.classList.contains('day-mode') ? 'day' : 'night');
+            updateDayNightButton();
+        }
+
+        function toggleThemeStyle() {
+            document.body.classList.remove('day-mode');
+            localStorage.setItem(THEME_MODE_KEY, 'night');
+            updateDayNightButton();
+            document.body.classList.toggle('neon-mode');
+        }
+
+        function updateClockAndDates() {
+            const now = new Date();
+            document.getElementById('second').style.transform = `rotate(${now.getSeconds() * 6}deg)`;
+            document.getElementById('minute').style.transform = `rotate(${now.getMinutes() * 6 + now.getSeconds() * 0.1}deg)`;
+            document.getElementById('hour').style.transform = `rotate(${now.getHours() * 30 + now.getMinutes() * 0.5}deg)`;
+            document.getElementById('gregorian-date').innerText = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            try {
+                document.getElementById('hijri-date').innerText = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+            } catch(e) {
+                document.getElementById('hijri-date').innerText = now.toLocaleDateString('ar-EG');
+            }
+        }
+        setInterval(updateClockAndDates, 1000);
+        updateClockAndDates();
+
+        let players = [
+            { id: 101, team: 'A', name: 'حسن', num: '0', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'court' },
+            { id: 102, team: 'A', name: 'محمد', num: '10', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'court' },
+            { id: 103, team: 'A', name: 'إبراهيم', num: '7', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'court' },
+            { id: 104, team: 'A', name: 'محمود', num: '15', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'court' },
+            { id: 105, team: 'A', name: 'يوسف', num: '22', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'court' },
+            { id: 106, team: 'A', name: 'علي', num: '12', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'bench' },
+            
+            { id: 201, team: 'B', name: 'عمر', num: '23', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'court' },
+            { id: 202, team: 'B', name: 'كريم', num: '5', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'court' },
+            { id: 203, team: 'B', name: 'أحمد', num: '33', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'court' },
+            { id: 204, team: 'B', name: 'خالد', num: '8', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'court' },
+            { id: 205, team: 'B', name: 'سامي', num: '11', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'court' },
+            { id: 206, team: 'B', name: 'زياد', num: '9', pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0, status: 'bench' }
+        ];
+
+        function calcGameScore(p) {
+            return p.pts + (0.4 * p.reb) + (0.7 * p.ast) + (1.0 * p.stl) + (0.7 * p.blk) - (0.7 * p.fls) - (0.5 * (p.to || 0));
+        }
+
+        function updatePossessionUI() {
+            document.getElementById('poss-btn').textContent = `الحيازة: ${possessionTeam}`;
+        }
+
+        function togglePossession() {
+            possessionTeam = possessionTeam === 'A' ? 'B' : 'A';
+            updatePossessionUI();
+            saveLiveState();
+            showToast(`🏀 الحيازة الآن لفريق ${possessionTeam}`);
+        }
+
+        function saveLiveState() {
+            try {
+                const state = {
+                    players,
+                    currentQuarter,
+                    isOvertime,
+                    possessionTeam,
+                    teamFouls,
+                    timeoutsLeft,
+                    matchSecondsLeft,
+                    shotSecondsLeft,
+                    lastTickTimestamp: isMatchRunning ? Date.now() : null,
+                    teamAName: document.getElementById('teamA-name').value,
+                    teamBName: document.getElementById('teamB-name').value,
+                    actionHistory: actionHistory.slice(0, 20)
+                };
+                localStorage.setItem(LIVE_STATE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function loadLiveState() {
+            try {
+                const raw = localStorage.getItem(LIVE_STATE_KEY);
+                if (!raw) return;
+                const s = JSON.parse(raw);
+                if (Array.isArray(s.players) && s.players.length) players = s.players.map(p => ({ to: 0, ...p }));
+                if (s.currentQuarter) currentQuarter = s.currentQuarter;
+                if (typeof s.isOvertime === 'boolean') isOvertime = s.isOvertime;
+                if (s.possessionTeam) possessionTeam = s.possessionTeam;
+                if (s.teamFouls) teamFouls = s.teamFouls;
+                if (s.timeoutsLeft) timeoutsLeft = s.timeoutsLeft;
+                if (typeof s.matchSecondsLeft === 'number') matchSecondsLeft = s.matchSecondsLeft;
+                if (typeof s.shotSecondsLeft === 'number') shotSecondsLeft = s.shotSecondsLeft;
+                if (s.lastTickTimestamp) {
+                    const elapsed = Math.floor((Date.now() - s.lastTickTimestamp) / 1000);
+                    if (elapsed > 0) matchSecondsLeft = Math.max(0, matchSecondsLeft - elapsed);
+                }
+                if (s.teamAName) document.getElementById('teamA-name').value = s.teamAName;
+                if (s.teamBName) document.getElementById('teamB-name').value = s.teamBName;
+                if (Array.isArray(s.actionHistory)) actionHistory = s.actionHistory;
+            } catch (e) {}
+        }
+
+        function pushHistory(entry) {
+            actionHistory.unshift(entry);
+            if (actionHistory.length > 20) actionHistory.pop();
+            renderPlayLog();
+        }
+
+        function renderPlayLog() {
+            const logEl = document.getElementById('play-log');
+            if (!actionHistory.length) {
+                logEl.innerHTML = `<span class="text-slate-500">لا توجد أحداث مسجلة بعد.</span>`;
+                return;
+            }
+            logEl.innerHTML = actionHistory.slice(0, 10).map(h =>
+                `<div class="flex justify-between border-b border-slate-800/70 pb-1"><span>${h.desc}</span><span class="text-slate-500">${h.qLabel || ('Q' + h.q)}</span></div>`
+            ).join('');
+        }
+
+        function undoLastAction() {
+            if (!actionHistory.length) {
+                showToast('⚠️ لا توجد حركة للتراجع عنها');
+                return;
+            }
+            const last = actionHistory.shift();
+            if (last.type === 'stat') {
+                const p = players.find(x => x.id === last.playerId);
+                if (p) {
+                    p[last.statKey] = Math.max(0, (p[last.statKey] || 0) - last.delta);
+                    if (last.statKey === 'fls' && last.team) {
+                        teamFouls[last.team] = Math.max(0, teamFouls[last.team] - last.delta);
+                    }
+                }
+            } else if (last.type === 'timeout' && last.team) {
+                timeoutsLeft[last.team] = Math.min(3, timeoutsLeft[last.team] + 1);
+            }
+            renderRosters();
+            renderPlayLog();
+            saveLiveState();
+            showToast(`↩️ تم التراجع عن: ${last.desc}`);
+        }
+
+        function useTimeout(team) {
+            if (timeoutsLeft[team] <= 0) {
+                showToast(`⚠️ فريق ${team} استنفد كل الـ Timeouts!`);
+                return;
+            }
+            if (isMatchRunning) toggleTimer();
+            timeoutsLeft[team]--;
+            pushHistory({ type: 'timeout', q: currentQuarter, qLabel: isOvertime ? 'OT' : `Q${currentQuarter}`, team, desc: `Timeout لفريق ${team}` });
+            playWhistleSound();
+            showToast(`⏸️ Timeout لفريق ${team} (المتبقي: ${timeoutsLeft[team]})`);
+            renderRosters();
+            saveLiveState();
+        }
+
+        function addPlayerPro() {
+            const nameInput = document.getElementById('new-player-name');
+            const numInput = document.getElementById('new-player-num');
+            const teamInput = document.getElementById('new-player-team').value;
+            const statusInput = document.getElementById('new-player-status').value;
+
+            if(!nameInput.value.trim()) {
+                showToast("⚠️ يرجى كتابة اسم اللاعب أولاً!");
+                return;
+            }
+
+            if (statusInput === 'court') {
+                const courtCount = players.filter(p => p.team === teamInput && p.status === 'court').length;
+                if (courtCount >= 5) {
+                    showToast("⚠️ الفريق مكتمل بـ 5 لاعبين أساسيين داخل الملعب!");
+                    return;
+                }
+            }
+
+            players.push({
+                id: Date.now(),
+                team: teamInput,
+                name: nameInput.value.trim(),
+                num: numInput.value || '0',
+                pts: 0, ast: 0, reb: 0, stl: 0, blk: 0, to: 0, fls: 0,
+                status: statusInput
+            });
+
+            nameInput.value = '';
+            numInput.value = '';
+            renderRosters();
+            saveLiveState();
+        }
+
+        function deletePlayer(id) {
+            players = players.filter(p => p.id !== id);
+            renderRosters();
+            saveLiveState();
+            showToast("🗑️ تم حذف اللاعب");
+        }
+
+        function substitutePlayer(benchPlayerId) {
+            let benchPlayer = players.find(p => p.id === benchPlayerId);
+            if (!benchPlayer) return;
+
+            let courtPlayers = players.filter(p => p.team === benchPlayer.team && p.status === 'court');
+            
+            if (courtPlayers.length >= 5) {
+                pendingSubBenchId = benchPlayerId;
+                document.getElementById('sub-modal-desc').textContent = `اختر اللاعب الخارج من الملعب لإدخال البديل #${benchPlayer.num} ${benchPlayer.name}:`;
+                const listEl = document.getElementById('sub-modal-list');
+                listEl.innerHTML = '';
+                courtPlayers.forEach(cp => {
+                    const btn = document.createElement('button');
+                    btn.className = 'w-full text-right bg-slate-900 hover:bg-purple-900/60 border border-purple-500/40 p-3 rounded-xl text-xs font-bold flex justify-between items-center';
+                    btn.innerHTML = `<span>#${cp.num} ${cp.name}</span><span class="text-slate-400">نقاط: ${cp.pts} | فاول: ${cp.fls}</span>`;
+                    btn.onclick = () => {
+                        cp.status = 'bench';
+                        benchPlayer.status = 'court';
+                        closeSubModal();
+                        pushHistory({ type: 'sub', q: currentQuarter, qLabel: isOvertime ? 'OT' : `Q${currentQuarter}`, desc: `🔁 تبديل: دخول ${benchPlayer.name} وخروج ${cp.name}` });
+                        triggerAction(`Substitution, ${benchPlayer.name} in, ${cp.name} out.`);
+                        showToast(`🔁 دخول ${benchPlayer.name} مكان ${cp.name}`);
+                        renderRosters();
+                        saveLiveState();
+                    };
+                    listEl.appendChild(btn);
+                });
+                document.getElementById('sub-modal').classList.remove('hidden');
+            } else {
+                benchPlayer.status = 'court';
+                pushHistory({ type: 'sub', q: currentQuarter, qLabel: isOvertime ? 'OT' : `Q${currentQuarter}`, desc: `🔁 دخول ${benchPlayer.name} إلى الملعب` });
+                triggerAction(`Player ${benchPlayer.name} enters the court.`);
+                renderRosters();
+                saveLiveState();
+            }
+        }
+
+        function closeSubModal() {
+            pendingSubBenchId = null;
+            document.getElementById('sub-modal').classList.add('hidden');
+        }
+
+        function setPlayerStatus(id, newStatus) {
+            let p = players.find(x => x.id === id);
+            if (!p) return;
+
+            if (newStatus === 'court') {
+                let courtCount = players.filter(x => x.team === p.team && x.status === 'court').length;
+                if (courtCount >= 5) {
+                    showToast("⚠️ الملعب مكتمل بـ 5 لاعبين أساسيين!");
+                    return;
+                }
+            }
+            p.status = newStatus;
+            renderRosters();
+            saveLiveState();
+        }
+
+        function updatePlayerStat(id, statKey, delta, skipEnglishVoice = false) {
+            let p = players.find(x => x.id === id);
+            if (!p) return;
+
+            p[statKey] = (p[statKey] || 0) + delta;
+            if (p[statKey] < 0) p[statKey] = 0;
+
+            if (statKey === 'fls' && delta > 0) {
+                teamFouls[p.team] = (teamFouls[p.team] || 0) + delta;
+                if (p.fls >= MAX_FOULS_PER_PLAYER) {
+                    showToast(`🚨 ${p.name} وصل للحد الأقصى للأخطاء (${p.fls} فاول - FOUL OUT)!`);
+                }
+            }
+
+            const labelMap = { pts: `+${delta} نقطة`, ast: 'أسيست', reb: 'ريباوند', stl: 'ستيل', blk: 'بلوك', to: 'Turnovers', fls: 'فاول' };
+            pushHistory({
+                type: 'stat',
+                q: currentQuarter,
+                qLabel: isOvertime ? 'OT' : `Q${currentQuarter}`,
+                playerId: p.id,
+                statKey,
+                delta,
+                team: p.team,
+                desc: `${labelMap[statKey] || statKey} لـ ${p.name}`
+            });
+
+            if (statKey === 'pts') {
+                if (delta === 1) triggerAction('Free throw good!', skipEnglishVoice);
+                else if (delta === 2) triggerAction('Two points!', skipEnglishVoice);
+                else if (delta === 3) triggerAction('Ohhh, Three pointer!', skipEnglishVoice);
+                showToast(`✅ ${labelMap[statKey]} لـ ${p.name}`);
+            } else if (statKey === 'ast') {
+                triggerAction('Assist', skipEnglishVoice);
+            } else if (statKey === 'reb') {
+                triggerAction('Rebound', skipEnglishVoice);
+            } else if (statKey === 'stl') {
+                triggerAction('Steal', skipEnglishVoice);
+            } else if (statKey === 'blk') {
+                triggerAction('Blocked By', skipEnglishVoice);
+            } else if (statKey === 'to') {
+                playBlobSound();
+                showToast(`⚠️ TO على ${p.name}`);
+            } else if (statKey === 'fls') {
+                triggerAction('Foul', skipEnglishVoice);
+            }
+
+            renderRosters();
+            saveLiveState();
+        }
+
+        function renderRosters() {
+            let totalPtsA = 0;
+            let totalPtsB = 0;
+
+            ['A', 'B'].forEach(team => {
+                const courtContainer = document.getElementById(`courtList${team}`);
+                const benchContainer = document.getElementById(`benchList${team}`);
+                courtContainer.innerHTML = '';
+                benchContainer.innerHTML = '';
+                
+                const teamPlayers = players.filter(p => p.team === team);
+                const courtPlayers = teamPlayers.filter(p => p.status === 'court');
+                const benchPlayers = teamPlayers.filter(p => p.status === 'bench');
+
+                teamPlayers.forEach(p => {
+                    if (team === 'A') totalPtsA += p.pts;
+                    else totalPtsB += p.pts;
+                });
+
+                document.getElementById(`countCourt${team}`).innerText = `${courtPlayers.length} / 5`;
+                document.getElementById(`to${team}`).innerText = timeoutsLeft[team] ?? 3;
+                document.getElementById(`bonus${team}`).classList.toggle('hidden', (teamFouls[team] || 0) < BONUS_FOULS_THRESHOLD);
+
+                let totalTeamGameScore = courtPlayers.reduce((sum, p) => sum + Math.max(0, calcGameScore(p)), 0);
+                
+                courtPlayers.forEach(p => {
+                    let positiveGs = Math.max(0, calcGameScore(p));
+                    let impactPercentage = totalTeamGameScore > 0 ? Math.round((positiveGs / totalTeamGameScore) * 100) : 0;
+                    const fouledOut = p.fls >= MAX_FOULS_PER_PLAYER;
+
+                    const cardDiv = document.createElement('div');
+                    cardDiv.className = `bg-black/50 border ${fouledOut ? 'border-red-500' : 'border-purple-500/70'} p-2.5 rounded-xl flex flex-col gap-2 shadow`;
+
+                    const topRow = document.createElement('div');
+                    topRow.className = 'flex justify-between items-center text-xs font-black';
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'text-white flex items-center gap-1.5 flex-wrap';
+                    
+                    const numBadge = document.createElement('span');
+                    numBadge.className = 'text-purple-400 font-black';
+                    numBadge.textContent = `#${p.num}`;
+                    
+                    const textNode = document.createTextNode(` ${p.name} `);
+
+                    const statusBadge = document.createElement('span');
+                    statusBadge.className = fouledOut
+                        ? "text-[9px] px-1.5 py-0.5 rounded bg-red-950 text-red-300 border border-red-600"
+                        : "text-[9px] px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700";
+                    statusBadge.textContent = fouledOut ? "FOUL OUT" : "أساسي بالملعب";
+
+                    nameSpan.appendChild(numBadge);
+                    nameSpan.appendChild(textNode);
+                    nameSpan.appendChild(statusBadge);
+
+                    const actionsDiv = document.createElement('div');
+                    actionsDiv.className = 'flex items-center gap-1';
+
+                    const infoPill = document.createElement('span');
+                    infoPill.className = 'text-[10px] bg-purple-950 text-purple-300 px-2 py-0.5 rounded-full border border-purple-800';
+                    infoPill.textContent = `نقاط: ${p.pts} | تأثير: ${impactPercentage}%`;
+
+                    const sendToBenchBtn = document.createElement('button');
+                    sendToBenchBtn.className = 'text-[10px] bg-slate-800 hover:bg-slate-700 px-1.5 py-0.5 rounded text-slate-300 font-bold';
+                    sendToBenchBtn.textContent = '🪑 للدكة';
+                    sendToBenchBtn.onclick = () => setPlayerStatus(p.id, 'bench');
+
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.className = 'text-[10px] bg-purple-950 hover:bg-purple-900 text-purple-200 px-1.5 py-0.5 rounded';
+                    deleteBtn.textContent = '🗑️';
+                    deleteBtn.onclick = () => deletePlayer(p.id);
+
+                    actionsDiv.appendChild(infoPill);
+                    actionsDiv.appendChild(sendToBenchBtn);
+                    actionsDiv.appendChild(deleteBtn);
+
+                    topRow.appendChild(nameSpan);
+                    topRow.appendChild(actionsDiv);
+
+                    const statsGrid = document.createElement('div');
+                    statsGrid.className = 'grid grid-cols-9 gap-1 text-xs font-bold text-center';
+
+                    const statButtonsConfig = [
+                        { label: '🎯 +1', title: 'رمية حرة (+1)', bg: '#ff9f43', color: 'text-white', action: () => updatePlayerStat(p.id, 'pts', 1) },
+                        { label: '⚡ +2', title: 'نقطتين (+2)', bg: '#a55eea', color: 'text-white', action: () => updatePlayerStat(p.id, 'pts', 2) },
+                        { label: '🔥 +3', title: 'ثلاثية (+3)', bg: '#ff5252', color: 'text-white', action: () => updatePlayerStat(p.id, 'pts', 3) },
+                        { label: `🤝 ${p.ast}`, title: 'أسيست', bg: '#0984e3', color: 'text-white', action: () => updatePlayerStat(p.id, 'ast', 1) },
+                        { label: `🧲 ${p.reb}`, title: 'ريباوند', bg: '#3742fa', color: 'text-white', action: () => updatePlayerStat(p.id, 'reb', 1) },
+                        { label: `🥷 ${p.stl}`, title: 'ستيل', bg: '#2ed573', color: 'text-white', action: () => updatePlayerStat(p.id, 'stl', 1) },
+                        { label: `🛑 ${p.blk}`, title: 'بلوك', bg: '#ff4757', color: 'text-white', action: () => updatePlayerStat(p.id, 'blk', 1) },
+                        { label: `💫 ${p.to || 0}`, title: 'Turnover', bg: '#64748b', color: 'text-white', action: () => updatePlayerStat(p.id, 'to', 1) },
+                        { label: `🟨 ${p.fls}`, title: 'فاول', bg: '#eccc68', color: 'text-black', action: () => updatePlayerStat(p.id, 'fls', 1) }
+                    ];
+
+                    statButtonsConfig.forEach(cfg => {
+                        const btn = document.createElement('button');
+                        btn.className = `${cfg.color} py-1 rounded shadow flex flex-col items-center justify-center hover:opacity-90`;
+                        btn.style.backgroundColor = cfg.bg;
+                        btn.title = cfg.title;
+                        btn.onclick = cfg.action;
+
+                        const spanVal = document.createElement('span');
+                        spanVal.className = 'text-[9px] font-black';
+                        spanVal.textContent = cfg.label;
+
+                        btn.appendChild(spanVal);
+                        statsGrid.appendChild(btn);
+                    });
+
+                    cardDiv.appendChild(topRow);
+                    cardDiv.appendChild(statsGrid);
+                    courtContainer.appendChild(cardDiv);
+                });
+
+                if (courtPlayers.length < 5) {
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'text-center text-[10px] text-amber-300 bg-amber-950/40 border border-amber-600/40 p-1.5 rounded-lg font-bold';
+                    alertDiv.textContent = `⚠️ تنبيه: مطلوب ${5 - courtPlayers.length} لاعب إضافي لتكتمل تشكيلة الـ 5 لاعبين بالملعب!`;
+                    courtContainer.appendChild(alertDiv);
+                }
+
+                if (benchPlayers.length === 0) {
+                    benchContainer.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-1">لا توجد لاعبين على الدكة.</p>`;
+                } else {
+                    benchPlayers.forEach(p => {
+                        const benchCard = document.createElement('div');
+                        benchCard.className = "bg-black/30 border border-slate-800 p-2 rounded-xl flex justify-between items-center text-xs font-bold";
+
+                        const benchInfo = document.createElement('span');
+                        benchInfo.className = 'text-slate-300 flex items-center gap-1.5';
+                        benchInfo.innerHTML = `<span class="text-slate-400">#${p.num}</span> ${p.name} <span class="text-[9px] text-slate-500">(نقاط: ${p.pts} | فاول: ${p.fls})</span>`;
+
+                        const benchActions = document.createElement('div');
+                        benchActions.className = 'flex items-center gap-1.5';
+
+                        const subBtn = document.createElement('button');
+                        subBtn.className = 'bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] px-2.5 py-1 rounded-lg font-black shadow transition';
+                        subBtn.innerHTML = '🔁 تبديل للملعب';
+                        subBtn.onclick = () => substitutePlayer(p.id);
+
+                        const delBenchBtn = document.createElement('button');
+                        delBenchBtn.className = 'text-[10px] bg-red-950 hover:bg-red-900 text-red-300 px-1.5 py-1 rounded-lg';
+                        delBenchBtn.textContent = '🗑️';
+                        delBenchBtn.onclick = () => deletePlayer(p.id);
+
+                        benchActions.appendChild(subBtn);
+                        benchActions.appendChild(delBenchBtn);
+
+                        benchCard.appendChild(benchInfo);
+                        benchCard.appendChild(benchActions);
+                        benchContainer.appendChild(benchCard);
+                    });
+                }
+            });
+
+            document.getElementById('scoreA').innerText = totalPtsA;
+            document.getElementById('scoreB').innerText = totalPtsB;
+            document.getElementById('teamFoulA').innerText = teamFouls.A || 0;
+            document.getElementById('teamFoulB').innerText = teamFouls.B || 0;
+
+            updateMVPAndAnalytics();
+        }
+
+        function updateMVPAndAnalytics() {
+            if (players.length === 0) {
+                document.getElementById('mvp-player').innerText = '--';
+                document.getElementById('eff-player').innerText = '--';
+                document.getElementById('assist-player').innerText = '--';
+                return;
+            }
+
+            let bestMvp = players[0];
+            let maxGs = -999;
+            let topPlaymaker = players[0];
+            let maxAst = -1;
+
+            players.forEach(p => {
+                let gs = calcGameScore(p);
+                if (gs > maxGs) {
+                    maxGs = gs;
+                    bestMvp = p;
+                }
+                if (p.ast > maxAst) {
+                    maxAst = p.ast;
+                    topPlaymaker = p;
+                }
+            });
+
+            document.getElementById('mvp-player').innerText = bestMvp.name;
+            document.getElementById('mvp-stats').innerText = `Game Score: ${maxGs.toFixed(1)}`;
+            document.getElementById('eff-player').innerText = bestMvp.name;
+            document.getElementById('eff-score').innerText = `GS Rating: ${maxGs.toFixed(1)}`;
+            document.getElementById('assist-player').innerText = topPlaymaker.name;
+            document.getElementById('assist-count').innerText = `${topPlaymaker.ast} أسيست`;
+        }
+
+        let matchTimerInterval = null;
+        let matchSecondsLeft = 600;
+        let isMatchRunning = false;
+
+        function getConfiguredQuarterSeconds() {
+            const mins = parseInt(document.getElementById('custom-minutes-input').value) || 10;
+            return Math.max(60, mins * 60);
+        }
+
+        function setCustomTimerDuration() {
+            matchSecondsLeft = getConfiguredQuarterSeconds();
+            updateMatchTimerDisplay();
+            saveLiveState();
+            showToast(`⏱️ تم ضبط وقت الكورتر على ${Math.floor(matchSecondsLeft / 60)} دقيقة`);
+        }
+
+        function updateQuarterButtonsUI() {
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`q${i}-btn`);
+                if (!isOvertime && i === currentQuarter) {
+                    btn.className = "px-3 py-1.5 rounded-xl text-xs font-black bg-purple-600 text-white shadow";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-xl text-xs font-black bg-slate-800 text-slate-300 hover:bg-slate-700";
+                }
+            }
+            const otBtn = document.getElementById('ot-btn');
+            otBtn.className = isOvertime
+                ? "px-3 py-1.5 rounded-xl text-xs font-black bg-amber-600 text-white shadow"
+                : "px-3 py-1.5 rounded-xl text-xs font-black bg-amber-900/70 text-amber-200 hover:bg-amber-800";
+        }
+
+        function setQuarter(q, keepRunning = false) {
+            currentQuarter = q;
+            isOvertime = false;
+            teamFouls = { A: 0, B: 0 };
+            matchSecondsLeft = getConfiguredQuarterSeconds();
+            updateQuarterButtonsUI();
+            updateMatchTimerDisplay();
+            renderRosters();
+            saveLiveState();
+            playWhistleSound();
+            if (!keepRunning) {
+                showToast(`🏀 بداية الكورتر ${q} وتم تصفير فاولات الفريقين`);
+            }
+        }
+
+        function startOvertime() {
+            isOvertime = true;
+            teamFouls = { A: 0, B: 0 };
+            matchSecondsLeft = 300;
+            updateMatchTimerDisplay();
+            updateQuarterButtonsUI();
+            renderRosters();
+            saveLiveState();
+            playWhistleSound();
+            showToast('🔥 بداية الوقت الإضافي (OT - 5 دقائق)');
+        }
+
+        function advanceToNextQuarter() {
+            clearInterval(matchTimerInterval);
+            isMatchRunning = false;
+            clearInterval(shotClockInterval);
+            isShotRunning = false;
+            shotSecondsLeft = 24;
+            document.getElementById('shot-clock').innerText = "24";
+            document.getElementById('shot-btn').innerText = '► الهجمة';
+            document.getElementById('timer-btn').innerText = '► تشغيل الوقت';
+            document.getElementById('timer-btn').className = 'bg-purple-600 hover:bg-purple-500 text-white font-black px-5 py-3 rounded-2xl text-xs shadow-lg active:scale-95 transition';
+
+            if (!isOvertime && currentQuarter < 4) {
+                const finishedQ = currentQuarter;
+                const nextQ = currentQuarter + 1;
+                showQuarterCelebration(finishedQ);
+                pushHistory({ type: 'quarter', q: nextQ, qLabel: `Q${nextQ}`, desc: `⏱️ نهاية Q${finishedQ} والانتقال التلقائي إلى Q${nextQ}` });
+                setQuarter(nextQ, true);
+                speakText(`انتهى الكورتر ${finishedQ}، بداية الكورتر ${nextQ}`, 'ar-EG');
+            } else {
+                const scoreA = parseInt(document.getElementById('scoreA').innerText) || 0;
+                const scoreB = parseInt(document.getElementById('scoreB').innerText) || 0;
+                if (scoreA === scoreB) {
+                    startOvertime();
+                } else {
+                    playWhistleSound();
+                    openFinalMatchCelebration();
+                    saveLiveState();
+                }
+            }
+        }
+
+        function toggleTimer() {
+            if (isMatchRunning) {
+                clearInterval(matchTimerInterval);
+                isMatchRunning = false;
+                document.getElementById('timer-btn').innerText = '► تشغيل الوقت';
+                document.getElementById('timer-btn').className = 'bg-purple-600 hover:bg-purple-500 text-white font-black px-5 py-3 rounded-2xl text-xs shadow-lg active:scale-95 transition';
+                saveLiveState();
+            } else {
+                isMatchRunning = true;
+                document.getElementById('timer-btn').innerText = '⏸️ إيقاف الوقت';
+                document.getElementById('timer-btn').className = 'bg-amber-600 hover:bg-amber-500 text-white font-black px-5 py-3 rounded-2xl text-xs shadow-lg active:scale-95 transition animate-pulse';
+                saveLiveState();
+                matchTimerInterval = setInterval(() => {
+                    if (matchSecondsLeft > 0) {
+                        matchSecondsLeft--;
+                        updateMatchTimerDisplay();
+                        if (matchSecondsLeft % 5 === 0) saveLiveState();
+                    } else {
+                        advanceToNextQuarter();
+                    }
+                }, 1000);
+            }
+        }
+
+        function ballOutStop() {
+            clearInterval(matchTimerInterval);
+            clearInterval(shotClockInterval);
+            isMatchRunning = false;
+            isShotRunning = false;
+            document.getElementById('timer-btn').innerText = '► تشغيل الوقت';
+            document.getElementById('timer-btn').className = 'bg-purple-600 hover:bg-purple-500 text-white font-black px-5 py-3 rounded-2xl text-xs shadow-lg active:scale-95 transition';
+            document.getElementById('shot-btn').innerText = '► الهجمة';
+            playBlobSound();
+            pushHistory({ type: 'out', q: currentQuarter, qLabel: isOvertime ? 'OT' : `Q${currentQuarter}`, desc: '📤 الكورة أوت — تم إيقاف الوقت' });
+            showToast('📤 أوت — تم إيقاف الوقت والهجمة');
+            saveLiveState();
+        }
+
+        function resetTimer() {
+            clearInterval(matchTimerInterval);
+            isMatchRunning = false;
+            matchSecondsLeft = isOvertime ? 300 : getConfiguredQuarterSeconds();
+            updateMatchTimerDisplay();
+            document.getElementById('timer-btn').innerText = '► تشغيل الوقت';
+            saveLiveState();
+        }
+
+        function updateMatchTimerDisplay() {
+            const m = Math.floor(matchSecondsLeft / 60);
+            const s = matchSecondsLeft % 60;
+            document.getElementById('match-timer').innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && isMatchRunning) {
+                loadLiveState();
+                updateMatchTimerDisplay();
+                if (matchSecondsLeft <= 0) advanceToNextQuarter();
+            }
+        });
+
+        let shotClockInterval = null;
+        let shotSecondsLeft = 24;
+        let isShotRunning = false;
+
+        function toggleShotClock() {
+            if (isShotRunning) {
+                clearInterval(shotClockInterval);
+                isShotRunning = false;
+                document.getElementById('shot-btn').innerText = '► الهجمة';
+            } else {
+                isShotRunning = true;
+                document.getElementById('shot-btn').innerText = '⏸️ الهجمة';
+                shotClockInterval = setInterval(() => {
+                    if (shotSecondsLeft > 0) {
+                        shotSecondsLeft--;
+                        document.getElementById('shot-clock').innerText = shotSecondsLeft;
+                    } else {
+                        clearInterval(shotClockInterval);
+                        isShotRunning = false;
+                        playWhistleSound();
+                        document.getElementById('shot-btn').innerText = '► الهجمة';
+                        showToast('🚨 انتهى وقت الهجمة (24 ثانية)!');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetShotClock(seconds) {
+            clearInterval(shotClockInterval);
+            isShotRunning = false;
+            shotSecondsLeft = seconds;
+            document.getElementById('shot-clock').innerText = shotSecondsLeft;
+            document.getElementById('shot-btn').innerText = '► الهجمة';
+            saveLiveState();
+        }
+
+        function emergencyStop() {
+            clearInterval(matchTimerInterval);
+            clearInterval(shotClockInterval);
+            isMatchRunning = false;
+            isShotRunning = false;
+            document.getElementById('timer-btn').innerText = '► تشغيل الوقت';
+            document.getElementById('shot-btn').innerText = '► الهجمة';
+            playWhistleSound();
+            speakText("تم إيقاف المباراة لحالة طوارئ", 'ar-EG');
+            showToast("⚠️ تم إيقاف كافة العدادات للطوارئ!");
+            saveLiveState();
+        }
+
+        function resetAll() {
+            clearInterval(matchTimerInterval);
+            clearInterval(shotClockInterval);
+            isMatchRunning = false;
+            isShotRunning = false;
+            matchSecondsLeft = getConfiguredQuarterSeconds();
+            shotSecondsLeft = 24;
+            currentQuarter = 1;
+            isOvertime = false;
+            possessionTeam = 'A';
+            teamFouls = { A: 0, B: 0 };
+            timeoutsLeft = { A: 3, B: 3 };
+            actionHistory = [];
+            document.getElementById('teamA-card').classList.remove('team-winner', 'team-loser');
+            document.getElementById('teamB-card').classList.remove('team-winner', 'team-loser');
+            updateMatchTimerDisplay();
+            updatePossessionUI();
+            document.getElementById('shot-clock').innerText = "24";
+            document.getElementById('timer-btn').innerText = '► تشغيل الوقت';
+            document.getElementById('shot-btn').innerText = '► الهجمة';
+            updateQuarterButtonsUI();
+            
+            players.forEach(p => {
+                p.pts = 0; p.ast = 0; p.reb = 0; p.stl = 0; p.blk = 0; p.to = 0; p.fls = 0;
+            });
+            localStorage.removeItem(LIVE_STATE_KEY);
+            renderRosters();
+            renderPlayLog();
+            playWhistleSound();
+            showToast("🔄 تم تصفير المباراة بالكامل");
+        }
+
+        function playWhistleSound() {
+            try {
+                const ctx = getAudioCtx();
+                const osc1 = ctx.createOscillator();
+                const osc2 = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc1.type = 'sine'; osc2.type = 'sine';
+                osc1.frequency.setValueAtTime(2800, ctx.currentTime);
+                osc2.frequency.setValueAtTime(2850, ctx.currentTime);
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.5);
+                osc1.connect(gain); osc2.connect(gain); gain.connect(ctx.destination);
+                osc1.start(); osc2.start();
+                osc1.stop(ctx.currentTime + 1.5); osc2.stop(ctx.currentTime + 1.5);
+            } catch (e) {}
+        }
+
+        function copyMatchSummary() {
+            const teamA = document.getElementById('teamA-name').value;
+            const teamB = document.getElementById('teamB-name').value;
+            const scoreA = document.getElementById('scoreA').innerText;
+            const scoreB = document.getElementById('scoreB').innerText;
+            const mvp = document.getElementById('mvp-player').innerText;
+            const lines = [
+                `🏀 ملخص مباراة إكتو زيرو Pro`,
+                `${teamA} (${scoreA}) - (${scoreB}) ${teamB}`,
+                `🏆 MVP: ${mvp}`,
+                ...players.map(p => `#${p.num} ${p.name} [${p.team}]: ${p.pts}PTS | ${p.reb}REB | ${p.ast}AST | ${p.stl}STL | ${p.blk}BLK | ${p.to || 0}TO | ${p.fls}FLS`)
+            ];
+            navigator.clipboard?.writeText(lines.join('\n')).then(() => showToast('📋 تم نسخ ملخص المباراة!'));
+        }
+
+        function exportBoxScoreCSV() {
+            const rows = [
+                ['Team', 'Number', 'Player', 'Status', 'PTS', 'AST', 'REB', 'STL', 'BLK', 'TO', 'FLS', 'GameScore'],
+                ...players.map(p => [
+                    p.team, p.num, p.name, p.status, p.pts, p.ast, p.reb, p.stl, p.blk, p.to || 0, p.fls, calcGameScore(p).toFixed(1)
+                ])
+            ];
+            const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ecto-zero-boxscore-${Date.now()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📊 تم تصدير ملف CSV');
+        }
+
+        function saveMatchResult() {
+            const teamA = document.getElementById('teamA-name').value;
+            const teamB = document.getElementById('teamB-name').value;
+            const scoreA = document.getElementById('scoreA').innerText;
+            const scoreB = document.getElementById('scoreB').innerText;
+            const dateStr = new Date().toLocaleString('ar-EG');
+
+            const matchRecord = { teamA, teamB, scoreA, scoreB, dateStr };
+            let archive = JSON.parse(localStorage.getItem('ecto_basketball_archive') || '[]');
+            archive.unshift(matchRecord);
+            localStorage.setItem('ecto_basketball_archive', JSON.stringify(archive));
+            loadArchive();
+            showToast("💾 تم حفظ نتيجة المباراة في الأرشيف!");
+        }
+
+        function loadArchive() {
+            const container = document.getElementById('archive-container');
+            let archive = JSON.parse(localStorage.getItem('ecto_basketball_archive') || '[]');
+            if (archive.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">لا توجد مباريات محفوظة حتى الآن.</p>`;
+                return;
+            }
+            container.innerHTML = '';
+            archive.forEach(item => {
+                container.innerHTML += `
+                    <div class="bg-black/50 border border-purple-500/40 p-2.5 rounded-xl flex justify-between items-center text-xs font-bold">
+                        <div>
+                            <span class="text-purple-300">${item.teamA} (${item.scoreA})</span>
+                            <span class="text-slate-400 mx-2">vs</span>
+                            <span class="text-slate-200">${item.teamB} (${item.scoreB})</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400">${item.dateStr}</span>
+                    </div>
+                `;
+            });
+        }
+
+        function clearArchive() {
+            localStorage.removeItem('ecto_basketball_archive');
+            loadArchive();
+            showToast("🗑️ تم مسح الأرشيف");
+        }
+
+        /* ==============================================================
+           🎙️ محرك الأوامر الصوتية المطور (استماع مستمر + أرقام القمصان + تبديل + أوت)
+           ============================================================== */
+        window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+        let isListening = false;
+        let manualMicActive = false;
+
+        function normalizeArabic(text) {
+            if (!text) return "";
+            return text
+                .toLowerCase()
+                .trim()
+                .replace(/[\u064B-\u065F]/g, '')
+                .replace(/[أإآٱ]/g, 'ا')
+                .replace(/ى/g, 'ي')
+                .replace(/ة/g, 'ه')
+                .replace(/ؤ/g, 'و')
+                .replace(/ئ/g, 'ي');
+        }
+
+        if (window.SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'ar-EG';
+            recognition.continuous = true;
+            recognition.interimResults = false;
+
+            recognition.onstart = function() {
+                isListening = true;
+                const micBtn = document.getElementById('micBtn');
+                micBtn.classList.add('listening');
+                micBtn.innerHTML = '<i class="fa-solid fa-microphone"></i> <span>استماع مستمر (إيقاف)</span>';
+                document.getElementById('voice-status').textContent = 'الوضع: سامعك، اتكلم الآن';
+            };
+
+            recognition.onresult = function(event) {
+                const idx = event.resultIndex;
+                const speechToText = event.results[idx][0].transcript.trim();
+                document.getElementById('voice-output').textContent = `انت قلت: "${speechToText}"`;
+                processVoiceCommand(speechToText);
+            };
+
+            recognition.onerror = function() {
+                document.getElementById('voice-status').textContent = 'خطأ في الميكروفون، حاول تاني.';
+            };
+
+            recognition.onend = function() {
+                isListening = false;
+                if (manualMicActive && !resumeMicAfterSpeak) {
+                    setTimeout(() => {
+                        try { recognition.start(); } catch (e) {}
+                    }, 250);
+                    return;
+                }
+                const micBtn = document.getElementById('micBtn');
+                micBtn.classList.remove('listening');
+                micBtn.innerHTML = '<i class="fa-solid fa-microphone"></i> <span>اضغط لتتحدث بالصوت</span>';
+                document.getElementById('voice-status').textContent = 'الوضع: متوقف';
+            };
+        }
+
+        function toggleListening() {
+            if (!recognition) {
+                showToast("متصفحك لا يدعم التعرف على الصوت، جرب Chrome.");
+                return;
+            }
+            if (!manualMicActive) {
+                manualMicActive = true;
+                try { recognition.start(); } catch (e) {}
+            } else {
+                manualMicActive = false;
+                resumeMicAfterSpeak = false;
+                recognition.stop();
+            }
+        }
+
+        function findPlayerFromVoice(cmd) {
+            const numMatch = cmd.match(/(?:رقم|قميص|بقميص)\s*(\d+)/);
+            if (numMatch) {
+                const byNum = players.find(p => String(p.num) === numMatch[1]);
+                if (byNum) return byNum;
+            }
+            const sorted = [...players].sort((a, b) => b.name.length - a.name.length);
+            return sorted.find(p => {
+                const n = normalizeArabic(p.name);
+                return n.length > 0 && cmd.includes(n);
+            });
+        }
+
+        function processVoiceCommand(rawCommand) {
+            const cmd = normalizeArabic(rawCommand);
+            let actionExecuted = false;
+
+            if (cmd.includes('اوت') || cmd.includes('بره') || cmd.includes('خرجت')) {
+                ballOutStop();
+                speakText('أوت، تم إيقاف الوقت', 'ar-EG');
+                return;
+            }
+            else if (cmd.includes('شغل الوقت') || cmd.includes('ابدا الوقت') || cmd.includes('تشغيل الوقت') || cmd.includes('شغل الماتش')) {
+                if (!isMatchRunning) toggleTimer();
+                speakText('تم تشغيل وقت المباراة', 'ar-EG');
+                return;
+            } 
+            else if (cmd.includes('وقف الوقت') || cmd.includes('ايقاف الوقت') || cmd.includes('وقف الماتش') || cmd.includes('اقف الوقت')) {
+                if (isMatchRunning) toggleTimer();
+                speakText('تم إيقاف وقت المباراة', 'ar-EG');
+                return;
+            }
+            else if (cmd.includes('شغل الهجمه') || cmd.includes('ابدا الهجمه')) {
+                if (!isShotRunning) toggleShotClock();
+                speakText('تم تشغيل الهجمة', 'ar-EG');
+                return;
+            }
+            else if (cmd.includes('وقف الهجمه') || cmd.includes('ايقاف الهجمه')) {
+                if (isShotRunning) toggleShotClock();
+                speakText('تم إيقاف الهجمة', 'ar-EG');
+                return;
+            }
+            else if (cmd.includes('تراجع') || cmd.includes('الغاء اخر')) {
+                undoLastAction();
+                speakText('تم التراجع', 'ar-EG');
+                return;
+            }
+            else if (cmd.includes('هجمه جديده') || /\b24\b/.test(cmd)) {
+                resetShotClock(24);
+                speakText('أربعة وعشرين ثانية', 'ar-EG');
+                return;
+            }
+            else if (/\b14\b/.test(cmd)) {
+                resetShotClock(14);
+                speakText('أربعة عشر ثانية', 'ar-EG');
+                return;
+            }
+            else if (cmd.includes('طوارئ') || cmd.includes('اصابه') || cmd.includes('حاله طوارئ')) {
+                emergencyStop();
+                return;
+            }
+            else if (cmd.includes('تصفير') || cmd.includes('اعاده ضبط')) {
+                resetAll();
+                speakText('تم تصفير المباراة', 'ar-EG');
+                return;
+            }
+
+            let targetPlayer = findPlayerFromVoice(cmd);
+
+            if (targetPlayer) {
+                if (cmd.includes('للدكه') || cmd.includes('اخرج') || cmd.includes('دكه')) {
+                    setPlayerStatus(targetPlayer.id, 'bench');
+                    speakText(`خروج ${targetPlayer.name} للدكة`, 'ar-EG');
+                    actionExecuted = true;
+                }
+                else if (cmd.includes('تبديل') || cmd.includes('ادخل') || cmd.includes('نزل')) {
+                    if (targetPlayer.status === 'bench') {
+                        substitutePlayer(targetPlayer.id);
+                        actionExecuted = true;
+                    }
+                }
+                else if (cmd.includes('ثلاثي') || cmd.includes('تلاته') || cmd.includes('ثلاثه') || cmd.includes('3 نقط') || cmd.includes('3 نقاط') || cmd.includes('ثري')) {
+                    updatePlayerStat(targetPlayer.id, 'pts', 3, true);
+                    speakText(`ثلاثية لـ ${targetPlayer.name}`, 'ar-EG');
+                    actionExecuted = true;
+                } 
+                else if (cmd.includes('نقطتين') || cmd.includes('اتنين') || cmd.includes('اثنين') || cmd.includes('2 نقط') || cmd.includes('2 نقاط')) {
+                    updatePlayerStat(targetPlayer.id, 'pts', 2, true);
+                    speakText(`نقطتين لـ ${targetPlayer.name}`, 'ar-EG');
+                    actionExecuted = true;
+                } 
+                else if (cmd.includes('رميه حره') || cmd.includes('نقطه') || cmd.includes('واحد') || cmd.includes('فري ثرو')) {
+                    updatePlayerStat(targetPlayer.id, 'pts', 1, true);
+                    speakText(`نقطة لـ ${targetPlayer.name}`, 'ar-EG');
+                    actionExecuted = true;
+                } 
+                else if (cmd.includes('اسيست') || cmd.includes('صناعه') || cmd.includes('تمريره') || cmd.includes('اسست')) {
+                    updatePlayerStat(targetPlayer.id, 'ast', 1, true);
+                    speakText(`أسيست لـ ${targetPlayer.name}`, 'ar-EG');
+                    actionExecuted = true;
+                } 
+                else if (cmd.includes('ريباوند') || cmd.includes('ريبوند') || cmd.includes('باوند') || cmd.includes('ارتداد') || cmd.includes('لم الكوره')) {
+                    updatePlayerStat(targetPlayer.id, 'reb', 1, true);
+                    speakText(`ريباوند لـ ${targetPlayer.name}`, 'ar-EG');
+                    actionExecuted = true;
+                } 
+                else if (cmd.includes('ستيل') || cmd.includes('استيل') || cmd.includes('سرقه') || cmd.includes('قطع الكوره')) {
+                    updatePlayerStat(targetPlayer.id, 'stl', 1, true);
+                    speakText(`ستيل لـ ${targetPlayer.name}`, 'ar-EG');
+                    actionExecuted = true;
+                } 
+                else if (cmd.includes('بلوك') || cmd.includes('بلك') || cmd.includes('صد') || cmd.includes('تصدي')) {
+                    updatePlayerStat(targetPlayer.id, 'blk', 1, true);
+                    speakText(`بلوك لـ ${targetPlayer.name}`, 'ar-EG');
+                    actionExecuted = true;
+                } 
+                else if (cmd.includes('ترن اوفر') || cmd.includes('ضياع') || cmd.includes('خطا فقدان')) {
+                    updatePlayerStat(targetPlayer.id, 'to', 1, true);
+                    speakText(`فقدان كرة على ${targetPlayer.name}`, 'ar-EG');
+                    actionExecuted = true;
+                }
+                else if (cmd.includes('فاول') || cmd.includes('خطا') || cmd.includes('فول')) {
+                    updatePlayerStat(targetPlayer.id, 'fls', 1, true);
+                    speakText(`فاول على ${targetPlayer.name}`, 'ar-EG');
+                    actionExecuted = true;
+                }
+            }
+
+            if (!actionExecuted) {
+                showToast('❓ لم يُفهم الأمر أو اللاعب');
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const tag = document.activeElement?.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                toggleTimer();
+            } else if (e.key === 'r' || e.key === 'R') {
+                resetShotClock(24);
+            } else if ((e.key === 'z' || e.key === 'Z') && (!e.ctrlKey && !e.metaKey || e.ctrlKey)) {
+                undoLastAction();
+            }
+        });
+
+        if (localStorage.getItem(THEME_MODE_KEY) === 'day') {
+            document.body.classList.add('day-mode');
+        }
+        updateDayNightButton();
+        loadLiveState();
+        updatePossessionUI();
+        updateQuarterButtonsUI();
+        updateMatchTimerDisplay();
+        document.getElementById('shot-clock').innerText = shotSecondsLeft;
+        renderRosters();
+        renderPlayLog();
+    </script>
+</body>
+</html>
