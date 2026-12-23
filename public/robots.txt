@@ -1,5 +1,0 @@
-
-User-agent: *
-Allow: /
-
-Sitemap: https://acto-zero-pro.vercel.app/sitemap.xml
